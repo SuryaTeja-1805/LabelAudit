@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabelAudit | Dataset review</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="mast">
+    <a class="logo" href="/">LabelAudit</a>
+    <nav aria-label="Workspace">
+      <a href="#review">Review</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#budget">Budget lab</a>
+    </nav>
+    <div class="tools">
+      <button id="demo">Load demo</button>
+      <label class="file-button">Import CSV<input id="file" type="file" accept=".csv,text/csv"></label>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="heading">
+    <div><h1>Dataset review</h1><p id="dataset">Loading dataset…</p></div>
+    <a class="quiet" href="/api/template">Download sample CSV</a>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="workspace" hidden>
+    <section class="stats" aria-label="Dataset statistics" id="stats"></section>
+    <div class="columns" id="review">
+      <section class="panel queue" aria-labelledby="queue-title">
+        <div class="panel-title">
+          <div><h2 id="queue-title">Review queue</h2><p id="queue-count"></p></div>
+          <button id="undo">Undo</button>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Find sample ID" aria-label="Find sample ID">
+          <select id="filter" aria-label="Filter review queue">
+            <option value="">All signals</option><option>Exact conflict</option><option>Near conflict</option>
+            <option>Exact duplicate</option><option>Model disagreement</option>
+            <option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option>
+          </select>
+        </div>
+        <div id="queue"></div>
+        <div class="pagination"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+      </section>
+      <section class="panel evidence" aria-labelledby="sample-title">
+        <div class="panel-title">
+          <div><h2 id="sample-title">Sample evidence</h2><p id="sample-subtitle"></p></div>
+          <span id="risk" class="chip"></span>
+        </div>
+        <div class="evidence-content">
+          <div id="sample-state" role="status"></div>
+          <div id="images"></div>
+          <details id="neighbor-details" hidden>
+            <summary>Similar images</summary>
+            <div id="neighbors"></div>
+          </details>
+          <div class="decision" id="decision" hidden>
+            <div class="decision-state"><h3>Decision</h3><p id="review-state"></p></div>
+            <div class="decision-actions">
+              <button id="keep">Keep label</button>
+              <button id="exclude">Exclude</button>
+              <label class="relabel"><span>New label</span><select id="digit"></select></label>
+              <button id="preview">Preview relabel</button>
+              <button id="correct" class="primary">Relabel</button>
+            </div>
+          </div>
+          <p id="preview-result" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <div class="lower">
+      <section class="panel">
+        <div class="panel-title"><div><h2>Label distribution</h2><p>Select a digit to filter the queue.</p></div><button id="clear-class">All classes</button></div>
+        <div class="histogram" id="histogram"></div>
+      </section>
+      <section class="panel" id="benchmark">
+        <div class="panel-title"><div><h2>Holdout benchmark</h2><p id="bench-note">Compare original and reviewed labels on the official test set.</p></div><button id="evaluate" class="primary">Evaluate decisions</button></div>
+        <div id="results"></div>
+      </section>
+    </div>
+    <section class="panel lab" id="budget" aria-labelledby="lab-title">
+      <div class="panel-title"><div><h2 id="lab-title">Review budget lab</h2><p>Errors found after inspecting 10, 25, or 50 samples.</p></div><button id="run-lab" class="primary">Run budget experiment</button></div>
+      <div id="lab-result" aria-live="polite"></div>
+    </section>
+    <section class="panel export" aria-labelledby="export-title">
+      <h2 id="export-title">Export review</h2>
+      <div class="tools"><button id="download" class="primary">Reviewed CSV</button><button id="log">Review log</button><button id="draft">Draft AI summary</button></div>
+      <p id="draft-result" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: labelaudit
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python app.py --host 0.0.0.0 --demo-only
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
